@@ -1571,10 +1571,10 @@ function build_regular_season_form()
    d.writeln('');
    d.writeln('function process_nfl_odds_from_espn_scoreboard(document,nfl_odds,suppress_alerts)');
    d.writeln('{');
+   d.writeln('   var event                = null;');
    d.writeln('   var favored_team         = "";');
    d.writeln('   var game                 = null;');
    d.writeln('   var game_list            = null;');
-   d.writeln('   var game_list_item       = null;');
    d.writeln('   var home_team            = "";');
    d.writeln('   var home_team_record     = "";');
    d.writeln('   var odds_found           = false;');
@@ -1617,7 +1617,7 @@ function build_regular_season_form()
    d.writeln('');
    d.writeln('   // Get NFL Odds information from each game in the game_list.');
    d.writeln('');
-   d.writeln('   for (game_list_item of game_list)');
+   d.writeln('   for (event of game_list)');
    d.writeln('   {');
    d.writeln('      // Reset game variables.');
    d.writeln('');
@@ -1629,10 +1629,9 @@ function build_regular_season_form()
    d.writeln('      visiting_team        = "";');
    d.writeln('      visiting_team_record = "";');
    d.writeln('');
-   d.writeln('');
    d.writeln('      // Set the game object.');
    d.writeln('');
-   d.writeln('      game = game_list_item.competitions[0];');
+   d.writeln('      game = event.competitions[0];');
    d.writeln('');
    d.writeln('      // Get the home and visiting team names.');
    d.writeln('');
@@ -1752,8 +1751,8 @@ function build_regular_season_form()
    d.writeln('function process_nfl_odds_from_sportsline(document,nfl_odds,suppress_alerts)');
    d.writeln('{');
    d.writeln('   var favored_team         = "";');
-   d.writeln('   var game                 = "";');
-   d.writeln('   var game_list            = "";');
+   d.writeln('   var game                 = null;');
+   d.writeln('   var game_list            = null;');
    d.writeln('   var game_odds_found      = false;');
    d.writeln('   var game_spread          = "";');
    d.writeln('   var home_team            = "";');
@@ -1761,7 +1760,7 @@ function build_regular_season_form()
    d.writeln('   var home_team_record     = "";');
    d.writeln('   var index_end            = -1;');
    d.writeln('   var index_start          = -1;');
-   d.writeln('   nfl_teams                = {ARI: "Cardinals", ATL: "Falcons", BAL: "Ravens", BUF: "Bills", CAR: "Panthers", CHI: "Bears", CIN: "Bengals", CLE: "Browns",DAL: "Cowboys", DEN: "Broncos", DET: "Lions",  GB: "Packers", HOU: "Texans",IND: "Colts", JAC: "Jaguars", KC: "Chiefs",LAC: "Chargers", LAR: "Rams",   LV: "Raiders", MIA: "Dolphins", MIN: "Vikings", NE: "Patriots", NO: "Saints",NYG: "Giants",NYJ: "Jets",  PHI: "Eagles",PIT: "Steelers", SEA: "Seahawks", SF: "49ers",  TB: "Buccaneers", TEN: "Titans",WAS: "Commanders"};');
+   d.writeln('   var nfl_teams            = {ARI: "Cardinals", ATL: "Falcons", BAL: "Ravens", BUF: "Bills", CAR: "Panthers", CHI: "Bears", CIN: "Bengals", CLE: "Browns",DAL: "Cowboys", DEN: "Broncos", DET: "Lions",  GB: "Packers", HOU: "Texans",IND: "Colts", JAC: "Jaguars", KC: "Chiefs",LAC: "Chargers", LAR: "Rams",   LV: "Raiders", MIA: "Dolphins", MIN: "Vikings", NE: "Patriots", NO: "Saints",NYG: "Giants",NYJ: "Jets",  PHI: "Eagles",PIT: "Steelers", SEA: "Seahawks", SF: "49ers",  TB: "Buccaneers", TEN: "Titans",WAS: "Commanders"};');
    d.writeln('   var odds_found           = false;');
    d.writeln('   var point_spread         = 0;');
    d.writeln('   var team_records_index   = -1;');
@@ -3925,10 +3924,10 @@ function build_postseason_form()
    d.writeln('');
    d.writeln('function process_nfl_odds_from_espn_scoreboard(document,nfl_odds,suppress_alerts)');
    d.writeln('{');
+   d.writeln('   var event                = null;');
    d.writeln('   var favored_team         = "";');
    d.writeln('   var game                 = null;');
    d.writeln('   var game_list            = null;');
-   d.writeln('   var game_list_item       = null;');
    d.writeln('   var home_team            = "";');
    d.writeln('   var home_team_record     = "";');
    d.writeln('   var odds_found           = false;');
@@ -3971,7 +3970,7 @@ function build_postseason_form()
    d.writeln('');
    d.writeln('   // Get NFL Odds information from each game in the game_list.');
    d.writeln('');
-   d.writeln('   for (game_list_item of game_list)');
+   d.writeln('   for (event of game_list)');
    d.writeln('   {');
    d.writeln('      // Reset game variables.');
    d.writeln('');
@@ -3983,10 +3982,9 @@ function build_postseason_form()
    d.writeln('      visiting_team        = "";');
    d.writeln('      visiting_team_record = "";');
    d.writeln('');
-   d.writeln('');
    d.writeln('      // Set the game object.');
    d.writeln('');
-   d.writeln('      game = game_list_item.competitions[0];');
+   d.writeln('      game = event.competitions[0];');
    d.writeln('');
    d.writeln('      // Get the home and visiting team names.');
    d.writeln('');
@@ -4106,8 +4104,8 @@ function build_postseason_form()
    d.writeln('function process_nfl_odds_from_sportsline(document,nfl_odds,suppress_alerts)');
    d.writeln('{');
    d.writeln('   var favored_team         = "";');
-   d.writeln('   var game                 = "";');
-   d.writeln('   var game_list            = "";');
+   d.writeln('   var game                 = null;');
+   d.writeln('   var game_list            = null;');
    d.writeln('   var game_odds_found      = false;');
    d.writeln('   var game_spread          = "";');
    d.writeln('   var home_team            = "";');
@@ -4115,7 +4113,7 @@ function build_postseason_form()
    d.writeln('   var home_team_record     = "";');
    d.writeln('   var index_end            = -1;');
    d.writeln('   var index_start          = -1;');
-   d.writeln('   nfl_teams                = {ARI: "Cardinals", ATL: "Falcons", BAL: "Ravens", BUF: "Bills", CAR: "Panthers", CHI: "Bears", CIN: "Bengals", CLE: "Browns",DAL: "Cowboys", DEN: "Broncos", DET: "Lions",  GB: "Packers", HOU: "Texans",IND: "Colts", JAC: "Jaguars", KC: "Chiefs",LAC: "Chargers", LAR: "Rams",   LV: "Raiders", MIA: "Dolphins", MIN: "Vikings", NE: "Patriots", NO: "Saints",NYG: "Giants",NYJ: "Jets",  PHI: "Eagles",PIT: "Steelers", SEA: "Seahawks", SF: "49ers",  TB: "Buccaneers", TEN: "Titans",WAS: "Commanders"};');
+   d.writeln('   var nfl_teams            = {ARI: "Cardinals", ATL: "Falcons", BAL: "Ravens", BUF: "Bills", CAR: "Panthers", CHI: "Bears", CIN: "Bengals", CLE: "Browns",DAL: "Cowboys", DEN: "Broncos", DET: "Lions",  GB: "Packers", HOU: "Texans",IND: "Colts", JAC: "Jaguars", KC: "Chiefs",LAC: "Chargers", LAR: "Rams",   LV: "Raiders", MIA: "Dolphins", MIN: "Vikings", NE: "Patriots", NO: "Saints",NYG: "Giants",NYJ: "Jets",  PHI: "Eagles",PIT: "Steelers", SEA: "Seahawks", SF: "49ers",  TB: "Buccaneers", TEN: "Titans",WAS: "Commanders"};');
    d.writeln('   var odds_found           = false;');
    d.writeln('   var point_spread         = 0;');
    d.writeln('   var team_records_index   = -1;');
