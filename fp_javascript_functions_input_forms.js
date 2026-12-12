@@ -826,7 +826,7 @@ function build_regular_season_form()
    d.writeln('         {');
    d.writeln('            // If the game odds are not even, change the text color for this game to indicate this game is an upset pick.');
    d.writeln('');
-   d.writeln('            if (get_point_spread_string(losing_team,true).search("PK") == -1) upset_color = upset_style;;');
+   d.writeln('            if (get_point_spread_string(losing_team,true).search("PK") == -1) upset_color = upset_style;');
    d.writeln('         }');
    d.writeln('');
    d.writeln('         weight = "";');
@@ -1355,7 +1355,7 @@ function build_regular_season_form()
    d.writeln('   nfl_odds_url_array[sportsline] = new URL(cors_proxy_url);');
    d.writeln('   nfl_odds_url_array[sportsline].searchParams.set("url",sportsline_url.toString());');
    d.writeln('');
-   d.writeln('   // Get the NFL Odds from the internet.');;
+   d.writeln('   // Get the NFL Odds from the internet.');
    d.writeln('');
    d.writeln('   try');
    d.writeln('   {');
@@ -3742,7 +3742,7 @@ function build_postseason_form()
    d.writeln('   nfl_odds_url_array[sportsline] = new URL(cors_proxy_url);');
    d.writeln('   nfl_odds_url_array[sportsline].searchParams.set("url",sportsline_url.toString());');
    d.writeln('');
-   d.writeln('   // Get the NFL Odds from the internet.');;
+   d.writeln('   // Get the NFL Odds from the internet.');
    d.writeln('');
    d.writeln('   try');
    d.writeln('   {');
