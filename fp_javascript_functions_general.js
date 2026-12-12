@@ -250,6 +250,7 @@ function is_portrait()
 function process_nfl_playoff_teams(nfl_playoff_teams,year)
 {
    var AFC_teams               = null;
+   var entry                   = null;
    var NFC_teams               = null;
    var number_of_playoff_teams = 0;
    var playoff_team_seeds      = {1997: {AFC: {   "Chiefs": 1,   "Steelers": 2,   "Patriots": 3,    "Broncos": 4,    "Jaguars": 5,   "Dolphins": 6 },
@@ -288,6 +289,8 @@ function process_nfl_playoff_teams(nfl_playoff_teams,year)
                                          NFC: { "Seahawks": 1,   "Panthers": 2,     "Eagles": 3,    "Packers": 4,      "49ers": 5,     "Saints": 6 }}};
    var seed                    = 0;
    var seed_count              = 0;
+   var stats_playoff_seed      = null;
+   var stats_team_record       = null;
    var suppress_alerts         = true;  //JL
    var team_logo               = "";
    var team_name               = "";
@@ -332,7 +335,7 @@ function process_nfl_playoff_teams(nfl_playoff_teams,year)
 
    AFC_teams = nfl_playoff_teams.children.find((conference)=>conference.abbreviation === "AFC");
 
-   if ( (AFC_teams == undefined) || (Array.isArray(AFC_teams.standings?.entries) == false) )
+   if ( (AFC_teams == undefined) || (AFC_teams.standings == undefined) || (Array.isArray(AFC_teams.standings.entries) == false) )
    {
       if (suppress_alerts == false) alert("AFC conference data not found.");
 
@@ -343,7 +346,7 @@ function process_nfl_playoff_teams(nfl_playoff_teams,year)
 
    for (entry of AFC_teams.standings.entries)
    {
-      team_name = entry.team?.shortDisplayName || "";
+      team_name = (entry.team && entry.team.shortDisplayName) || "";
 
       if ( (year >= 1997) && (year <= 2013) )
       {
@@ -353,14 +356,15 @@ function process_nfl_playoff_teams(nfl_playoff_teams,year)
       }
       else
       {
-         seed = entry.stats?.find((stats) => stats.name === "playoffSeed")?.value || 0;
+         stats_playoff_seed = entry.stats ? entry.stats.find((stats) => stats.name === "playoffSeed") : null;
+         seed               = (stats_playoff_seed && stats_playoff_seed.value) || 0;
       }
 
       if ( (seed >= 1) && (seed <= number_of_playoff_teams) )
       {
          seed_count++;
 
-         tooltip = entry.team?.displayName || "";
+         tooltip = (entry.team && entry.team.displayName) || "";
 
          if (validate_team_name(team_name) == false)
          {
@@ -378,7 +382,8 @@ function process_nfl_playoff_teams(nfl_playoff_teams,year)
             if (Math.floor(Math.random()*2)+1 == 2) team_logo = team_name + "2.png"
          }
 
-         team_record = entry.stats?.find((stats) => stats.name === "overall")?.summary || "";
+         stats_team_record = entry.stats ? entry.stats.find((stats) => stats.name === "overall") : null;
+         team_record       = (stats_team_record && stats_team_record.summary) || "";
 
          // Assign Steelers team record for 1997 because the data from the ESPN website is invalid.
 
@@ -397,7 +402,7 @@ function process_nfl_playoff_teams(nfl_playoff_teams,year)
 
    NFC_teams = nfl_playoff_teams.children.find((conference)=>conference.abbreviation === "NFC");
 
-   if ( (NFC_teams == undefined) || (Array.isArray(NFC_teams.standings?.entries) == false) )
+   if ( (NFC_teams == undefined) || (NFC_teams.standings == undefined) || (Array.isArray(NFC_teams.standings.entries) == false) )
    {
       if (suppress_alerts == false) alert("NFC conference data not found.");
 
@@ -408,7 +413,7 @@ function process_nfl_playoff_teams(nfl_playoff_teams,year)
 
    for (entry of NFC_teams.standings.entries)
    {
-      team_name = entry.team?.shortDisplayName || "";
+      team_name = (entry.team && entry.team.shortDisplayName) || "";
 
       if ( (year >= 1997) && (year <= 2013) )
       {
@@ -418,14 +423,15 @@ function process_nfl_playoff_teams(nfl_playoff_teams,year)
       }
       else
       {
-         seed = entry.stats?.find((stats) => stats.name === "playoffSeed")?.value || 0;
+         stats_playoff_seed = entry.stats ? entry.stats.find((stats) => stats.name === "playoffSeed") : null;
+         seed               = (stats_playoff_seed && stats_playoff_seed.value) || 0;
       }
 
       if ( (seed >= 1) && (seed <= number_of_playoff_teams) )
       {
          seed_count++;
 
-         tooltip = entry.team?.displayName || "";
+         tooltip = (entry.team && entry.team.displayName) || "";
 
          if (tooltip.toLowerCase().includes("washington") == true)
          {
@@ -458,7 +464,8 @@ function process_nfl_playoff_teams(nfl_playoff_teams,year)
             if (Math.floor(Math.random()*2)+1 == 2) team_logo = team_name + "2.png"
          }
 
-         team_record = entry.stats?.find((stats) => stats.name === "overall")?.summary || "";
+         stats_team_record = entry.stats ? entry.stats.find((stats) => stats.name === "overall") : null;
+         team_record       = (stats_team_record && stats_team_record.summary) || "";
 
          document.getElementById("NFC_"+(seed)).innerHTML = "<img src=\"team_logos/"+team_logo+"\" title=\""+tooltip+"\"><p style=\"margin-top: -3px; margin-bottom: 0px\">"+team_record+"</p>";
       };
