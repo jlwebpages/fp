@@ -4841,6 +4841,17 @@ function check_for_top_variables()
 }
 
 
+function is_older_iPad()
+{
+   if ( (navigator.userAgent.toLowerCase().indexOf("mobile") != -1) && (navigator.platform.toLowerCase().indexOf("ipad") != -1) )
+   {
+      return true;
+   }
+
+   return false;
+}
+
+
 function validate_password()
 {
    var  actual_password = String.fromCharCode(102,112) + window.top.fp_year;
