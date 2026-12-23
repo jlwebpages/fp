@@ -1375,7 +1375,8 @@ function build_regular_season_form()
    d.writeln('         sportsline_query += "               sportsBookOdds";');
    d.writeln('         sportsline_query += "               matchupBreakdowns";');
    d.writeln('         sportsline_query += "               {";');
-   d.writeln('         sportsline_query += "                  awayStats homeStats";');
+   d.writeln('         sportsline_query += "                  awayStats";');
+   d.writeln('         sportsline_query += "                  homeStats";');
    d.writeln('         sportsline_query += "               }";');
    d.writeln('         sportsline_query += "            }";');
    d.writeln('         sportsline_query += "         }";');
